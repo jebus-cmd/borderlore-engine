@@ -68,18 +68,18 @@ That draws the whole film as small frames, one every half second, in `examples/i
 node render.js film examples/iceland       # examples/iceland/out/film.mp4
 node render.js film examples/coastline     # a ranking, with first place hidden under a cloth
 node render.js cover examples/coastline    # its thumbnail
-node render.js sheet examples/props        # suitcase, flags, rope, a pen that signs a border, a treasure chest
+node render.js sheet examples/props        # suitcase, flags, rope, a pen, a treasure chest
 ```
 
 A graphics card makes all the difference. Measured on an RTX 3080:
 
 | | Time |
 | --- | --- |
-| Contact sheet of a ten-second film | 8 seconds |
+| Contact sheet of a ten-second film | 9 seconds |
 | The same film, 1080 × 1920, 30 fps, 64 passes per frame | a little over 2 minutes |
 | Cover, 2160 × 3840 | 6 seconds |
 
-Without a graphics card it still works, slowly: the same contact sheet takes a few minutes on four CPU cores. Add `--draft` to make it lighter.
+Without a graphics card it still works, slowly: the same contact sheet takes a few minutes on four CPU cores. The option `--draft` makes it lighter.
 
 ## Commands
 
@@ -88,13 +88,13 @@ Without a graphics card it still works, slowly: the same contact sheet takes a f
 | Command | What you get |
 | --- | --- |
 | `check` | Finds captions and boards that cover a face, speakers out of frame or too small. Proposes how far to move each caption. Takes seconds |
-| `sheet [from to]` | The film as a page of small frames |
-| `stills 0.5 3.2 7` | Full frames at those seconds |
-| `preview [shot ...]` | The film small and quick, to judge how it moves |
-| `film [shot ...]` | The film, one file per shot and then joined. Name the shots to redo only those |
+| `sheet` | The film as a page of small frames. `sheet 2 5` draws only that piece |
+| `stills` | Full frames at the seconds you ask for: `stills 0.5 3.2 7` |
+| `preview` | The film small and quick, to judge how it moves |
+| `film` | The film, one file per shot and then joined. `film france` redoes only that shot |
 | `cover` | The thumbnail |
 | `cues` | The second of every splash, jump, cut and running number, as JSON, for whoever does the sound |
-| `join sound.wav` | Lays the finished sound under the film |
+| `join` | Lays the finished sound under the film: `join sound.wav` |
 
 `node render.js --help` lists the options: passes, size, variants, draft mode, resume.
 
@@ -112,7 +112,7 @@ Without a graphics card it still works, slowly: the same contact sheet takes a f
 
 **Camera.** Whip pans, a hand that trembles a little, shakes on impact, focus on whoever is speaking.
 
-<br clear="right">
+<br clear="right"><br>
 
 <p align="center">
   <img src="docs/images/coastline-reveal.jpg" width="24%" alt="Norway stands on a rock with a board that reads 83281 km of coast">
@@ -129,7 +129,10 @@ Two files. `my-story/data/timing.json` says when each word is spoken:
 {
   "a1": {
     "start": 0.9, "end": 2.1, "who": "IT",
-    "words": [["Best", 0.9, 1.15], ["seat", 1.15, 1.5], ["in", 1.5, 1.6], ["the", 1.6, 1.7], ["house", 1.7, 2.1]]
+    "words": [
+      ["Best", 0.9, 1.15], ["seat", 1.15, 1.5],
+      ["in", 1.5, 1.6], ["the", 1.6, 1.7], ["house", 1.7, 2.1]
+    ]
   }
 }
 ```
@@ -157,7 +160,9 @@ export default {
         [0, 0.1, -0.85, 0.08, 4.2, 39, -10],
         [3, 0.1, -0.85, 0.08, 3.5, 38, 6],
       ],
-      faces: { IT: [[0, 'calm'], [0.8, 'proud', { look: [0.4, 0.1] }, 0.2], [2.2, 'wink', {}, 0.1]] },
+      faces: {
+        IT: [[0, 'calm'], [0.8, 'proud', { look: [0.4, 0.1] }, 0.2], [2.2, 'wink', {}, 0.1]],
+      },
     },
   ],
 };

@@ -19,7 +19,7 @@ console.error = (...a) => {
 };
 console.warn = (...a) => {
   const s = a.map(String).join(' ');
-  if (!s.includes('X4000') && !s.includes('GPU stall')) log('warning: ' + s.slice(0, 700));
+  if (!/X3577|X4000|GPU stall/.test(s)) log('warning: ' + s.slice(0, 700));
 };
 
 // WebGL hands out its rows from the bottom up
