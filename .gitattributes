@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.bin binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.ttf binary
+
+engine/vendor/** linguist-vendored -diff
+docs/** linguist-documentation

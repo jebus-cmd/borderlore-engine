@@ -1,0 +1,6 @@
+# what the engine writes next to each story
+out/
+
+node_modules/
+.DS_Store
+Thumbs.db

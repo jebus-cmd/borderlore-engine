@@ -1,0 +1,6 @@
+{
+  "a1": { "start": 4.85, "end": 5.3, "who": "NO", "words": [["Me", 4.85, 5.3]] },
+  "b1": { "start": 6.75, "end": 7.95, "who": "NO", "words": [["Every", 6.75, 7.05], ["fjord", 7.05, 7.45], ["counts", 7.45, 7.95]] },
+  "c1": { "start": 8.4, "end": 9.45, "who": "GB", "words": [["That's", 8.4, 8.7], ["cheating", 8.7, 9.45]] },
+  "total": 10
+}

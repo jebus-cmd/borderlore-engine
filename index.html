@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>BorderLore engine</title>
+<!-- stories import what they need as 'borderlore/opening.js', 'borderlore/props.js'... -->
+<script type="importmap">
+  { "imports": { "borderlore/": "/engine/" } }
+</script>
+<!-- whatever goes wrong in here, a typo in the story included, has to reach the terminal -->
+<script>
+  const report = text => fetch('/log', { method: 'POST', body: 'ERROR ' + text });
+  const giveUp = text => report(text).then(() => fetch('/done', { method: 'POST', body: 'ERROR' }));
+  addEventListener(
+    'error',
+    e => giveUp(`${e.message ?? 'cannot load ' + e.target?.src} ${e.filename ?? ''}:${e.lineno ?? ''}`),
+    true,
+  );
+  addEventListener('unhandledrejection', e => giveUp(e.reason?.stack || e.reason));
+</script>
+<script type="module" src="/engine/main.js"></script>
