@@ -80,6 +80,6 @@ Any country can be made from open data. BorderLore's come from:
 
 - outlines: [Natural Earth](https://www.naturalearthdata.com), 1:10m;
 - heights: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/);
-- colour: the cloudless Sentinel-2 mosaic of [ESA WorldCover](https://esa-worldcover.org) 2021.
+- colour: the cloudless Sentinel-2 mosaic of [ESA WorldCover](https://esa-worldcover.org/en) 2021.
 
 The order of the work is: project the outline around the centre of the country, scale it to area 1, fill it with small triangles that get finer near the border, sample heights and colours over `rect`, paint the flag, scatter the trees, then choose a place for the face where the land is wide enough. The programs that did this for BorderLore are not in the repository.

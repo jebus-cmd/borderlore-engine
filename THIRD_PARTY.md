@@ -7,7 +7,7 @@ What this repository contains that was made by others, with its own licence.
 | What | Where | Licence |
 | --- | --- | --- |
 | [Three.js](https://threejs.org) r188, © 2010-2026 three.js authors | `engine/vendor/` | [MIT](licenses/three.js-MIT.txt) |
-| [Minimal AgX](https://iolite-engine.com/blog_posts/minimal_agx_implementation), © 2024 Missing Deadlines (Benjamin Wrensch) | the film curve in `engine/renderer.js` | [MIT](licenses/minimal-agx-MIT.txt) |
+| [Minimal AgX](https://web.archive.org/web/20250216143523/https://iolite-engine.com/blog_posts/minimal_agx_implementation), © 2024 Missing Deadlines (Benjamin Wrensch) | the film curve in `engine/renderer.js` | [MIT](licenses/minimal-agx-MIT.txt) |
 
 ## Fonts
 
@@ -26,7 +26,7 @@ Pictures and numbers in `data/countries` and `data/worlds` are derived from the 
 
 **Outlines.** Made with [Natural Earth](https://www.naturalearthdata.com), public domain.
 
-**Satellite colour.** [ESA WorldCover](https://esa-worldcover.org) 2021 Sentinel-2 composite, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Satellite colour.** [ESA WorldCover](https://esa-worldcover.org/en) 2021 Sentinel-2 composite, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
 **Heights.** [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), a collection put together by Mapzen, with these [attributions](https://github.com/tilezen/joerd/blob/master/docs/attribution.md):
